@@ -25,6 +25,22 @@
 
 ---
 
+## Architecture
+
+### Overall SpectraSeg Pipeline — Fig. 1(a)
+
+![SpectraSeg overall architecture diagram (Fig. 1a)](assets/fig1a_spectraseg_pipeline.png)
+
+*Four spectrally factorized attention (SFA) blocks connect the frozen CLIP ViT-B/16 image encoder and text encoder at layers 3, 6, 9, and 12, returning band-aligned tokens and patch uncertainties `U^(l)` that weight inverse-uncertainty depth fusion and gate the detail bands of the spectral decoder. A wavelet stem adds input-resolution detail skips (`B_112`, `B_224`), and `L_BC` is used only during training.*
+
+### SFA Block & Uncertainty-Gated Decoder Stage — Fig. 1(b)
+
+![Spectrally Factorized Attention (SFA) block and Uncertainty-Gated Decoder Stage (Fig. 1b)](assets/fig1b_sfa_and_decoder.png)
+
+*Left: one SFA block performing separate probabilistic cross-modal attention per Haar subband (`X_LL` and `X_H`) with exact IDWT recombination. Right: one uncertainty-gated decoder stage where high-frequency detail energy passes only where the low-pass band supports an object and is amplified along rims where the encoder is uncertain.*
+
+---
+
 ## Method Overview
 
 SpectraSeg factorizes cross-modal alignment, uncertainty propagation, decoding, and contrastive supervision in the orthonormal **2D Haar wavelet domain**:
@@ -206,6 +222,9 @@ The repository includes qualitative outputs and CSV logs from earlier ablation r
 ```text
 .
 ├── README.md                             # Paper summary, benchmark tables, and usage
+├── assets/                               # Architecture diagrams extracted from manuscript
+│   ├── fig1a_spectraseg_pipeline.png
+│   └── fig1b_sfa_and_decoder.png
 ├── train_medclipseg_ablation_server.py   # UniMed-CLIP MedCLIPSeg baseline & ablation suite
 ├── setup_env.sh                          # Installs dependencies & clones HealthX-Lab/MedCLIPSeg
 ├── download_datasets.sh                  # Downloads all 5 polyp datasets via kagglehub
