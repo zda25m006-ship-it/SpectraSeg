@@ -1,0 +1,40 @@
+# Manuscript PDF (excluded from public repo for now)
+WaveMedCLIPSeg__Wavelet_Enhanced_Probabilistic_Vision__Language_Adaptation_for_Data_Efficient_and_Generalizable_Polyp_Segmentation.pdf
+
+# Model checkpoints (exceed GitHub's 100 MB file limit)
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+
+# Datasets (download via download_datasets.sh)
+data/
+
+# External cloned dependency (cloned via setup_env.sh)
+MedCLIPSeg/
+
+# Logs and temporary/backup files
+logs/
+*.log
+*.bak
+*.tmp
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Keep result CSVs and qualitative figures tracked under outputs/
+!outputs/**/*.csv
+!outputs/**/*.png
