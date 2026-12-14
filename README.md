@@ -2,10 +2,6 @@
 
 **Spectrally Factorized Cross-Modal Attention for Shift-Robust Text-Guided Polyp Segmentation**
 
-> **Ryali Sai Ganga Leela Krishna** and **Hitika Tiwari**
-> Department of Data Science and AI, Indian Institute of Technology Madras, Zanzibar Campus
-> *IEEE Signal Processing Letters (Manuscript)*
-
 [![PyTorch](https://img.shields.io/badge/PyTorch-%E2%89%A52.1.0-ee4c2c.svg)](https://pytorch.org/)
 [![Backbone](https://img.shields.io/badge/Backbone-Frozen%20CLIP%20ViT--B%2F16-blue.svg)](https://github.com/openai/CLIP)
 
